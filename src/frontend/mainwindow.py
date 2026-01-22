@@ -35,6 +35,7 @@ from frontend.hoverinfo import HoverInfo
 from frontend.tableoperator import TableOperator
 from frontend.keystatus import ActivationStatus
 from frontend.ui.uiopen import Ui_Open
+from frontend.searchandreplacedialog import SearchAndReplaceDialog
 from utils.utils import format_json_to_html
 
 logging.basicConfig(
@@ -214,6 +215,8 @@ class MainWindow(QMainWindow):
 		self.ui.actionTableColumn.triggered.connect(self.open_column_configurator)
 
 		self.ui.actionExport.triggered.connect(self.export_table_as_csv)
+		# add search and replace
+		self.ui.actionSearchandReplace.triggered.connect(self.open_search_replace_dialog)
 
 	def open_json_edit_dialog(self):
 		r"""
@@ -391,6 +394,13 @@ class MainWindow(QMainWindow):
 			return git_version, "running from source, not an official release"
 		except Exception:
 			return "Unknown", "Unknown"
+
+	def open_search_replace_dialog(self):
+		r"""
+		Open the Search and Replace dialog to allow searching and modifying cell contents.
+		"""
+		dialog = SearchAndReplaceDialog(self.ui.tableWidget, parent=self)
+		dialog.exec_()
 
 	def show_about_dialog(self):
 		r"""

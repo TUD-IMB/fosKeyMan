@@ -54,12 +54,13 @@
    <addaction name="actionFilter"/>
    <addaction name="actionInformation"/>
    <addaction name="actionSearch"/>
+   <addaction name="actionSearchandReplace"/>
   </widget>
   <widget class="QDockWidget" name="infoDockWidget">
    <property name="minimumSize">
     <size>
-     <width>79</width>
-     <height>100</height>
+     <width>89</width>
+     <height>112</height>
     </size>
    </property>
    <property name="maximumSize">
@@ -168,7 +169,7 @@
      <x>0</x>
      <y>0</y>
      <width>773</width>
-     <height>33</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -229,8 +230,8 @@
   <widget class="QDockWidget" name="searchDockWidget">
    <property name="minimumSize">
     <size>
-     <width>146</width>
-     <height>159</height>
+     <width>147</width>
+     <height>171</height>
     </size>
    </property>
    <property name="toolTip">
@@ -487,6 +488,21 @@
   <action name="actionExport">
    <property name="text">
     <string>Export Metadata Table</string>
+   </property>
+  </action>
+  <action name="actionSearchandReplace">
+   <property name="icon">
+    <iconset resource="../toolicons.qrc">
+     <normaloff>:/icons/icons/searchandreplace.svg</normaloff>:/icons/icons/searchandreplace.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Search and Replace</string>
+   </property>
+   <property name="toolTip">
+    <string>Search and Replace</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
  </widget>

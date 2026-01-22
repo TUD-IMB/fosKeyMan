@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'main.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.8.2
+## Created by: Qt User Interface Compiler version 6.10.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -110,6 +110,12 @@ class Ui_MainWindow(object):
         self.actionDeletedKeyfiles.setObjectName(u"actionDeletedKeyfiles")
         self.actionExport = QAction(MainWindow)
         self.actionExport.setObjectName(u"actionExport")
+        self.actionSearchandReplace = QAction(MainWindow)
+        self.actionSearchandReplace.setObjectName(u"actionSearchandReplace")
+        icon10 = QIcon()
+        icon10.addFile(u":/icons/icons/searchandreplace.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.actionSearchandReplace.setIcon(icon10)
+        self.actionSearchandReplace.setMenuRole(QAction.MenuRole.NoRole)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayout_2 = QVBoxLayout(self.centralwidget)
@@ -129,7 +135,7 @@ class Ui_MainWindow(object):
         MainWindow.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.toolBar)
         self.infoDockWidget = QDockWidget(MainWindow)
         self.infoDockWidget.setObjectName(u"infoDockWidget")
-        self.infoDockWidget.setMinimumSize(QSize(79, 100))
+        self.infoDockWidget.setMinimumSize(QSize(89, 112))
         self.infoDockWidget.setMaximumSize(QSize(524287, 524287))
         self.dockWidgetContents = QWidget()
         self.dockWidgetContents.setObjectName(u"dockWidgetContents")
@@ -186,7 +192,7 @@ class Ui_MainWindow(object):
         MainWindow.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.filterDockWidget)
         self.menuBar = QMenuBar(MainWindow)
         self.menuBar.setObjectName(u"menuBar")
-        self.menuBar.setGeometry(QRect(0, 0, 773, 33))
+        self.menuBar.setGeometry(QRect(0, 0, 773, 22))
         self.menuFile = QMenu(self.menuBar)
         self.menuFile.setObjectName(u"menuFile")
         self.menuHelp = QMenu(self.menuBar)
@@ -202,7 +208,7 @@ class Ui_MainWindow(object):
         MainWindow.setMenuBar(self.menuBar)
         self.searchDockWidget = QDockWidget(MainWindow)
         self.searchDockWidget.setObjectName(u"searchDockWidget")
-        self.searchDockWidget.setMinimumSize(QSize(146, 159))
+        self.searchDockWidget.setMinimumSize(QSize(147, 171))
         self.dockWidgetContents_3 = QWidget()
         self.dockWidgetContents_3.setObjectName(u"dockWidgetContents_3")
         self.verticalLayout_4 = QVBoxLayout(self.dockWidgetContents_3)
@@ -248,6 +254,7 @@ class Ui_MainWindow(object):
         self.toolBar.addAction(self.actionFilter)
         self.toolBar.addAction(self.actionInformation)
         self.toolBar.addAction(self.actionSearch)
+        self.toolBar.addAction(self.actionSearchandReplace)
         self.menuBar.addAction(self.menuFile.menuAction())
         self.menuBar.addAction(self.menuSensors.menuAction())
         self.menuBar.addAction(self.menuView.menuAction())
@@ -335,6 +342,10 @@ class Ui_MainWindow(object):
         self.actionTableColumn.setText(QCoreApplication.translate("MainWindow", u"Table Columns", None))
         self.actionDeletedKeyfiles.setText(QCoreApplication.translate("MainWindow", u"Deleted Keyfiles", None))
         self.actionExport.setText(QCoreApplication.translate("MainWindow", u"Export Metadata Table", None))
+        self.actionSearchandReplace.setText(QCoreApplication.translate("MainWindow", u"Search and Replace", None))
+#if QT_CONFIG(tooltip)
+        self.actionSearchandReplace.setToolTip(QCoreApplication.translate("MainWindow", u"Search and Replace", None))
+#endif // QT_CONFIG(tooltip)
 #if QT_CONFIG(tooltip)
         self.tableWidget.setToolTip("")
 #endif // QT_CONFIG(tooltip)
