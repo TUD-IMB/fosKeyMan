@@ -74,6 +74,9 @@ class MainWindow(QMainWindow):
 		self.setWindowIcon(QIcon(resource_path('resources/foskeyman_logo_short.svg')))
 		self.adjust_window_size()
 		self.dynamic_filter_inputs = {}
+		self._building_table = False
+		self._bulk_edit_propagating = False
+		self.ui.tableWidget.itemChanged.connect(self.handle_bulk_edit_item_changed)
 
 	def adjust_window_size(self):
 		r"""
@@ -841,6 +844,9 @@ class MainWindow(QMainWindow):
 		header.setSectionsMovable(True)
 		header.setDragEnabled(True)
 		header.setDragDropMode(QHeaderView.DragDropMode.DragDrop)
+		self.ui.tableWidget.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectItems)
+		self.ui.tableWidget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+
 
 		if self.key_handler is None:
 			return
@@ -853,6 +859,41 @@ class MainWindow(QMainWindow):
 		self.set_columns_background_color(read_only_columns)
 
 		self.populate_search_combobox()
+		self._building_table = False
+
+	def handle_bulk_edit_item_changed(self, item):
+		r"""
+		Handle bulk editing by propagating the change from one cell to all other selected cells.
+		"""
+		if self._building_table or self._bulk_edit_propagating:
+			return
+		table = self.ui.tableWidget
+		selected = table.selectedItems()
+		if not selected or len(selected) <= 1:
+			return
+		if table.currentRow() != item.row() or table.currentColumn() != item.column():
+			return
+		text = item.text()
+		start_col = 4
+		end_col = max(table.columnCount() - 2, 4)
+		self._bulk_edit_propagating = True
+		try:
+			for target in selected:
+				r = target.row()
+				c = target.column()
+				if c < start_col or c >= end_col:
+					continue
+				cell = table.item(r, c)
+				if not cell:
+					continue
+				flags = cell.flags()
+				if not (flags & Qt.ItemFlag.ItemIsEditable):
+					continue
+				if cell is item:
+					continue
+				cell.setText(text)
+		finally:
+			self._bulk_edit_propagating = False
 
 	def set_columns_read_only(self, read_only_columns):
 		r"""
