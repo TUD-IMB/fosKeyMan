@@ -36,6 +36,7 @@ from frontend.tableoperator import TableOperator
 from frontend.keystatus import ActivationStatus
 from frontend.ui.uiopen import Ui_Open
 from frontend.searchandreplacedialog import SearchAndReplaceDialog
+from frontend.tareviewer import TareViewerDialog
 from utils.utils import format_json_to_html
 
 logging.basicConfig(
@@ -220,6 +221,34 @@ class MainWindow(QMainWindow):
 		self.ui.actionExport.triggered.connect(self.export_table_as_csv)
 		# add search and replace
 		self.ui.actionSearchandReplace.triggered.connect(self.open_search_replace_dialog)
+		# add tare viewer
+		self.ui.actionTareViewer.triggered.connect(self.open_tare_viewer)
+
+	def open_tare_viewer(self):
+		r"""
+		Open the Tare Viewer dialog for the selected sensor.
+		"""
+		checked_serial_numbers = self.get_checked_serial_numbers()
+
+		# If no checkbox selected, try to use the currently selected row
+		if not checked_serial_numbers:
+			selected_items = self.ui.tableWidget.selectedItems()
+			if selected_items:
+				row = selected_items[0].row()
+				serial_number = self.ui.tableWidget.item(row, 2).data(Qt.ItemDataRole.UserRole + 2)
+				checked_serial_numbers = [serial_number]
+
+		if not checked_serial_numbers:
+			QMessageBox.warning(self, self.tr("Error"), self.tr("Please select a sensor to view tares."))
+			return
+
+		if len(checked_serial_numbers) > 1:
+			QMessageBox.warning(self, self.tr("Warning"), self.tr("Please select only one sensor at a time for Tare Viewer."))
+			return
+
+		serial_number = checked_serial_numbers[0]
+		dialog = TareViewerDialog(serial_number, self.folder_content, parent=self)
+		dialog.exec()
 
 	def open_json_edit_dialog(self):
 		r"""

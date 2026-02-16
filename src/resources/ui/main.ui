@@ -50,17 +50,18 @@
    <addaction name="actionSaveChange"/>
    <addaction name="separator"/>
    <addaction name="actionEdit"/>
+   <addaction name="actionSearchandReplace"/>
    <addaction name="separator"/>
    <addaction name="actionFilter"/>
    <addaction name="actionInformation"/>
    <addaction name="actionSearch"/>
-   <addaction name="actionSearchandReplace"/>
+   <addaction name="actionTareViewer"/>
   </widget>
   <widget class="QDockWidget" name="infoDockWidget">
    <property name="minimumSize">
     <size>
-     <width>89</width>
-     <height>112</height>
+     <width>79</width>
+     <height>100</height>
     </size>
    </property>
    <property name="maximumSize">
@@ -169,7 +170,7 @@
      <x>0</x>
      <y>0</y>
      <width>773</width>
-     <height>22</height>
+     <height>33</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -230,8 +231,8 @@
   <widget class="QDockWidget" name="searchDockWidget">
    <property name="minimumSize">
     <size>
-     <width>147</width>
-     <height>171</height>
+     <width>146</width>
+     <height>159</height>
     </size>
    </property>
    <property name="toolTip">
@@ -500,6 +501,18 @@
    </property>
    <property name="toolTip">
     <string>Search and Replace</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::NoRole</enum>
+   </property>
+  </action>
+  <action name="actionTareViewer">
+   <property name="icon">
+    <iconset resource="../toolicons.qrc">
+     <normaloff>:/icons/icons/Tares Viewer.svg</normaloff>:/icons/icons/Tares Viewer.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Tare Viewer</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::NoRole</enum>

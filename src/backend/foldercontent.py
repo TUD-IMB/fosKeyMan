@@ -300,4 +300,54 @@ class FolderContent:
 
 		return metadata_keys
 
+	def read_tares(self, key):
+		r"""
+		Read all tare files from the 'tares' subdirectory of the specified key's folder.
+		Recursively searches for .json files in subdirectories.
+		\param key (str): The serial number of the sensor.
+		\return (list): A list of dictionaries containing tare data.
+		"""
+		tares = []
+		keyfile_path_act = os.path.join(self.activated_path, key)
+		keyfile_path_deact = os.path.join(self.deactivated_path, key)
+
+		folder_path = keyfile_path_act if os.path.exists(keyfile_path_act) else keyfile_path_deact
+
+		if not os.path.exists(folder_path):
+			return tares
+
+		tares_path = os.path.join(folder_path, "tares")
+		if not os.path.exists(tares_path):
+			return tares
+
+		for root, dirs, files in os.walk(tares_path):
+			for filename in files:
+				if filename.endswith(".json"):
+					file_path = os.path.join(root, filename)
+					try:
+						name_parts = os.path.splitext(filename)[0].split('_')
+						if len(name_parts) >= 3:
+							date_str = name_parts[-2]
+							time_str = name_parts[-1]
+							timestamp_str = f"{date_str} {time_str.replace('-', ':')}"
+						else:
+							timestamp_str = "Unknown"
+
+						rel_dir = os.path.relpath(root, tares_path)
+						parent_dir = os.path.basename(root) if rel_dir != "." else ""
+
+						with open(file_path, 'r') as f:
+							content = json.load(f)
+							if "data" in content:
+								tares.append({
+									"filename": filename,
+									"timestamp": timestamp_str,
+									"parent_dir": parent_dir,
+									"data": content["data"]
+								})
+					except Exception as e:
+						print(f"Error reading tare file {filename}: {e}")
+
+		tares.sort(key=lambda x: x['filename'])
+		return tares
 

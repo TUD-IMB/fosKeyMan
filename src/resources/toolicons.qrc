@@ -1,5 +1,6 @@
 <RCC>
   <qresource prefix="icons">
+    <file>icons/Tares Viewer.svg</file>
     <file>icons/searchandreplace.svg</file>
     <file>icons/propertyadd.svg</file>
     <file>icons/scan.svg</file>

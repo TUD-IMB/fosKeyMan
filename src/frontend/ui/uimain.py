@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'main.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.10.1
+## Created by: Qt User Interface Compiler version 6.8.2
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -116,6 +116,12 @@ class Ui_MainWindow(object):
         icon10.addFile(u":/icons/icons/searchandreplace.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         self.actionSearchandReplace.setIcon(icon10)
         self.actionSearchandReplace.setMenuRole(QAction.MenuRole.NoRole)
+        self.actionTareViewer = QAction(MainWindow)
+        self.actionTareViewer.setObjectName(u"actionTareViewer")
+        icon11 = QIcon()
+        icon11.addFile(u":/icons/icons/Tares Viewer.svg", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
+        self.actionTareViewer.setIcon(icon11)
+        self.actionTareViewer.setMenuRole(QAction.MenuRole.NoRole)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayout_2 = QVBoxLayout(self.centralwidget)
@@ -135,7 +141,7 @@ class Ui_MainWindow(object):
         MainWindow.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.toolBar)
         self.infoDockWidget = QDockWidget(MainWindow)
         self.infoDockWidget.setObjectName(u"infoDockWidget")
-        self.infoDockWidget.setMinimumSize(QSize(89, 112))
+        self.infoDockWidget.setMinimumSize(QSize(79, 100))
         self.infoDockWidget.setMaximumSize(QSize(524287, 524287))
         self.dockWidgetContents = QWidget()
         self.dockWidgetContents.setObjectName(u"dockWidgetContents")
@@ -192,7 +198,7 @@ class Ui_MainWindow(object):
         MainWindow.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.filterDockWidget)
         self.menuBar = QMenuBar(MainWindow)
         self.menuBar.setObjectName(u"menuBar")
-        self.menuBar.setGeometry(QRect(0, 0, 773, 22))
+        self.menuBar.setGeometry(QRect(0, 0, 773, 33))
         self.menuFile = QMenu(self.menuBar)
         self.menuFile.setObjectName(u"menuFile")
         self.menuHelp = QMenu(self.menuBar)
@@ -208,7 +214,7 @@ class Ui_MainWindow(object):
         MainWindow.setMenuBar(self.menuBar)
         self.searchDockWidget = QDockWidget(MainWindow)
         self.searchDockWidget.setObjectName(u"searchDockWidget")
-        self.searchDockWidget.setMinimumSize(QSize(147, 171))
+        self.searchDockWidget.setMinimumSize(QSize(146, 159))
         self.dockWidgetContents_3 = QWidget()
         self.dockWidgetContents_3.setObjectName(u"dockWidgetContents_3")
         self.verticalLayout_4 = QVBoxLayout(self.dockWidgetContents_3)
@@ -250,11 +256,12 @@ class Ui_MainWindow(object):
         self.toolBar.addAction(self.actionSaveChange)
         self.toolBar.addSeparator()
         self.toolBar.addAction(self.actionEdit)
+        self.toolBar.addAction(self.actionSearchandReplace)
         self.toolBar.addSeparator()
         self.toolBar.addAction(self.actionFilter)
         self.toolBar.addAction(self.actionInformation)
         self.toolBar.addAction(self.actionSearch)
-        self.toolBar.addAction(self.actionSearchandReplace)
+        self.toolBar.addAction(self.actionTareViewer)
         self.menuBar.addAction(self.menuFile.menuAction())
         self.menuBar.addAction(self.menuSensors.menuAction())
         self.menuBar.addAction(self.menuView.menuAction())
@@ -346,6 +353,7 @@ class Ui_MainWindow(object):
 #if QT_CONFIG(tooltip)
         self.actionSearchandReplace.setToolTip(QCoreApplication.translate("MainWindow", u"Search and Replace", None))
 #endif // QT_CONFIG(tooltip)
+        self.actionTareViewer.setText(QCoreApplication.translate("MainWindow", u"Tare Viewer", None))
 #if QT_CONFIG(tooltip)
         self.tableWidget.setToolTip("")
 #endif // QT_CONFIG(tooltip)
