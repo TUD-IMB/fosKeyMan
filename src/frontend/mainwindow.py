@@ -149,12 +149,20 @@ class MainWindow(QMainWindow):
 		start_date_edit.setDisplayFormat("yyyy-MM-dd")
 		start_date_edit.setCalendarPopup(True)
 		start_date_edit.setDate(QDate(2000, 1, 1))
+		start_date_edit.setProperty("filterActive", False)
+		start_date_edit.dateChanged.connect(
+			lambda: start_date_edit.setProperty("filterActive", True)
+		)
 
 		end_label = QLabel(self.tr("End"), self)
 		end_date_edit = QDateEdit(self)
 		end_date_edit.setDisplayFormat("yyyy-MM-dd")
 		end_date_edit.setCalendarPopup(True)
 		end_date_edit.setDate(QDate.currentDate())
+		end_date_edit.setProperty("filterActive", False)
+		end_date_edit.dateChanged.connect(
+			lambda: end_date_edit.setProperty("filterActive", True)
+		)
 
 		date_layout.addWidget(start_label)
 		date_layout.addWidget(start_date_edit)

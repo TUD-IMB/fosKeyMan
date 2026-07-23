@@ -107,7 +107,7 @@ class TableOperator:
 				if not filter_text or filter_text == "All" or filter_text == "Alle":
 					continue
 
-				if label_text == "status":
+				if label_text == "Status":
 					status_value = item.data(Qt.ItemDataRole.UserRole + 1)
 
 					status_mapping = {
@@ -127,20 +127,26 @@ class TableOperator:
 
 			start_widget = filter_inputs.get("start")
 			end_widget = filter_inputs.get("end")
+			date_filter_active = any(
+				widget is not None and bool(widget.property("filterActive"))
+				for widget in (start_widget, end_widget)
+			)
+			if date_filter_active:
+				start_date = start_widget.date() if start_widget else None
+				end_date = end_widget.date() if end_widget else None
+				col_index = label_to_index["Last Edit Date"]
+				item = self.table_widget.item(row, col_index)
+				try:
+					parsed_date = dateparser.parse(item.text()) if item and item.text() else None
+				except (TypeError, ValueError, OverflowError):
+					parsed_date = None
+				if parsed_date is not None:
+					cell_date = QDate(parsed_date.year, parsed_date.month, parsed_date.day)
 
-			start_date = start_widget.date() if start_widget else None
-			end_date = end_widget.date() if end_widget else None
-			col_index = label_to_index["Last Edit Date"]
-			item = self.table_widget.item(row, col_index)
-			if item and item.text():
-				cell_date = dateparser.parse(item.text()).date()
-
-				if start_date and cell_date < start_date:
-					match = False
-				if end_date and cell_date > end_date:
-					match = False
-			else:
-				match = False
+					if start_date and cell_date < start_date:
+						match = False
+					if end_date and cell_date > end_date:
+						match = False
 
 			self.table_widget.setRowHidden(row, not match)
 
@@ -160,5 +166,6 @@ class TableOperator:
 					widget.setDate(QDate(2000, 1, 1))
 				elif label_text == "end":
 					widget.setDate(QDate.currentDate())
+				widget.setProperty("filterActive", False)
 		for row in range(self.table_widget.rowCount()):
 			self.table_widget.setRowHidden(row, False)
