@@ -16,6 +16,7 @@ dist
 Documentation
 test*
 Test*
+/manual_export_test/
 src/fosKeyManConfig.json
 src/fosKeyManOperation.log
 src/resources/fosKeyMan.desktop

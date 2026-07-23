@@ -473,6 +473,26 @@ class MainWindow(QMainWindow):
 
 		self.setup_table()
 
+	def _create_archive_with_directories(self, source_folder, archive_path):
+		r"""
+		Create an archive while preserving the directory structure, including empty directories.
+		"""
+		with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+			for root, dirs, files in os.walk(source_folder):
+				dirs.sort()
+				files.sort()
+
+				relative_root = os.path.relpath(root, start=source_folder)
+				if relative_root != '.':
+					archive_root = relative_root.replace(os.sep, '/')
+					zipf.writestr(archive_root + '/', '')
+
+				for file_name in files:
+					file_path = os.path.join(root, file_name)
+					arcname = os.path.relpath(file_path, start=source_folder)
+					arcname = arcname.replace(os.sep, '/')
+					zipf.write(file_path, arcname)
+
 	def keyfile_export(self):
 		r"""
 		Export selected keyfiles from activated or deactivated directories to an external directory.
@@ -525,13 +545,7 @@ class MainWindow(QMainWindow):
 				os.remove(od6pkg_path)
 
 			try:
-				with zipfile.ZipFile(od6pkg_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
-					for root, dirs, files in os.walk(source_folder):
-						for file in files:
-							file_path = os.path.join(root, file)
-							arcname = os.path.relpath(file_path, start=source_folder)
-							zipf.write(file_path, arcname)
-
+				self._create_archive_with_directories(source_folder, od6pkg_path)
 				logging.info(f"Keyfile {serial_number} exported and packaged to {od6pkg_path}.")
 			except Exception as e:
 				QMessageBox.warning(self, self.tr("Error"),
