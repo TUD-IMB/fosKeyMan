@@ -13,12 +13,15 @@ _*
 # Data or generated content
 data
 dist
+/build/
 Documentation
 test*
 Test*
 /manual_export_test/
 src/fosKeyManConfig.json
 src/fosKeyManOperation.log
+/fosKeyManOperation.log
+src/resources/about.json
 src/resources/fosKeyMan.desktop
 
 # Exemptions

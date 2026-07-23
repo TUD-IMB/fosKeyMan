@@ -1,5 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import sys
+
+sys.path.insert(0, SPECPATH)
+from utils.generateaboutfile import generate_about_file
+
+generate_about_file(SPECPATH)
+
 
 a = Analysis(
     ['main.py'],
