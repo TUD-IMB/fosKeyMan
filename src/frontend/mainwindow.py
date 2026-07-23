@@ -20,7 +20,7 @@ from PySide6.QtGui import QIcon, QColor, QBrush
 from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QTableWidgetItem, QHeaderView, QDialog, \
 	QFileDialog, QPushButton, QWidget, QHBoxLayout, QLabel, QVBoxLayout, QLineEdit, QComboBox, QDateEdit, \
-	QProgressDialog, QInputDialog
+	QProgressDialog, QInputDialog, QAbstractItemView, QAbstractItemDelegate
 from PySide6.QtCore import QTranslator, Qt, QCoreApplication, QSize, QDate
 
 from frontend.columnconfigurator import ColumnConfigurator
@@ -257,6 +257,12 @@ class MainWindow(QMainWindow):
 		"""
 
 		table = self.ui.tableWidget
+		if table.state() == QAbstractItemView.State.EditingState:
+			editor = QApplication.focusWidget()
+			if editor is not None and table.isAncestorOf(editor):
+				table.commitData(editor)
+				table.closeEditor(editor, QAbstractItemDelegate.EndEditHint.NoHint)
+
 		read_only_columns = {"Status", "Serial Number", "Sensor Name", "Last Edit Date", "Sensor Length (m)"}
 
 		for row in range(table.rowCount()):
