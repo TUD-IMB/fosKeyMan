@@ -371,20 +371,32 @@ class MainWindow(QMainWindow):
 		except Exception as e:
 			QMessageBox.warning(self, "Export Failed", f"An error occurred: {str(e)}")
 
+	def _get_version_info(self):
+		"""Read build-time version metadata, falling back to Git when running from source."""
+		try:
+			with open(resource_path('resources/about.json'), 'r', encoding='utf-8') as about_file:
+				about_data = json.load(about_file)
+			build_version = about_data.get("version")
+			build_date = about_data.get("release_date")
+			if isinstance(build_version, str) and build_version.strip() and \
+					isinstance(build_date, str) and build_date.strip():
+				return build_version.strip(), build_date.strip()
+		except (OSError, json.JSONDecodeError, AttributeError):
+			pass
+
+		try:
+			git_version = subprocess.check_output(
+				["git", "describe", "--tags"], stderr=subprocess.STDOUT
+			).decode().strip()
+			return git_version, "running from source, not an official release"
+		except Exception:
+			return "Unknown", "Unknown"
+
 	def show_about_dialog(self):
 		r"""
 		Open a dialog displaying information about the software.
 		"""
-		version = "Unknown"
-		release_date = "Unknown"
-
-		try:
-			git_version = subprocess.check_output(["git", "describe", "--tags"],
-												  stderr=subprocess.STDOUT).decode().strip()
-			version = git_version
-			release_date = "running from source, not an official release"
-		except Exception:
-			pass
+		version, release_date = self._get_version_info()
 
 		dialog = QDialog(self)
 		dialog.setWindowTitle("About")
