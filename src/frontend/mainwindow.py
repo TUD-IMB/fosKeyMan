@@ -889,8 +889,11 @@ class MainWindow(QMainWindow):
 			self.ui.tableWidget.item(row_idx, last_edit_idx).setText(edit_date_str)
 
 			sensor_length = self.folder_content.read_sensor_length_for_key(key)
-			sensor_length_str = str(sensor_length) if sensor_length is not None else ""
-			self.ui.tableWidget.item(row_idx, sensor_len_idx).setText(sensor_length_str)
+			sensor_length_item = self.ui.tableWidget.item(row_idx, sensor_len_idx)
+			sensor_length_item.setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(sensor_length) if sensor_length is not None else None
+			)
 
 			for i, col_name in enumerate(self.custom_columns):
 				col_idx = 4 + i
@@ -1116,9 +1119,12 @@ class MainWindow(QMainWindow):
 			self.ui.tableWidget.item(row_index, last_edit_idx).setText(edit_date_str)
 
 			sensor_length = self.folder_content.read_sensor_length_for_key(serial_number)
-			sensor_length_str = str(sensor_length) if sensor_length is not None else ""
 			sensor_len_idx = self.ui.tableWidget.columnCount() - 1
-			self.ui.tableWidget.item(row_index, sensor_len_idx).setText(sensor_length_str)
+			sensor_length_item = self.ui.tableWidget.item(row_index, sensor_len_idx)
+			sensor_length_item.setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(sensor_length) if sensor_length is not None else None
+			)
 
 			if metadata:
 				for i, col_name in enumerate(self.custom_columns):
