@@ -432,10 +432,6 @@ class MainWindow(QMainWindow):
 
 		try:
 			for i, source_path in enumerate(file_paths):
-				progress.setValue(i)
-				if progress.wasCanceled():
-					break
-
 				item_name = os.path.basename(source_path)
 				base_name = os.path.splitext(item_name)[0]
 				final_target_path = os.path.join(self.directory2, base_name)
@@ -450,19 +446,25 @@ class MainWindow(QMainWindow):
 					conflict_path = check_path_dir1
 
 				if conflict_path:
-					progress.hide()
-					QApplication.processEvents()
 					user_choice = QMessageBox.question(
 						self,
 						self.tr("Conflict Detected"),
 						self.tr(f"The folder '{base_name}' already exists. Overwrite?"),
-						QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+						QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+						QMessageBox.StandardButton.No
 					)
-					progress.show()
-					if user_choice == QMessageBox.StandardButton.Yes:
-						shutil.rmtree(conflict_path)
-					else:
-						continue
+					if user_choice != QMessageBox.StandardButton.Yes:
+						progress.close()
+						return
+
+				progress.show()
+				progress.setValue(i)
+				QApplication.processEvents()
+				if progress.wasCanceled():
+					break
+
+				if conflict_path:
+					shutil.rmtree(conflict_path)
 
 				try:
 					with zipfile.ZipFile(source_path, 'r') as zip_ref:
@@ -483,6 +485,7 @@ class MainWindow(QMainWindow):
 			# 	self.tr("Selected keyfiles have been imported to the deactivated directory.")
 			# )
 		except Exception as e:
+			progress.close()
 			QMessageBox.critical(self, self.tr("Error"), self.tr(f"An error occurred: {e}"))
 
 		self.setup_table()
@@ -527,10 +530,6 @@ class MainWindow(QMainWindow):
 		progress.setWindowTitle(self.tr("Progress"))
 
 		for i, serial_number in enumerate(checked_serial_numbers):
-			progress.setValue(i)
-			if progress.wasCanceled():
-				break
-
 			source_folder = None
 			if self.check_activation_status(serial_number) == ActivationStatus.ACTIVATED:
 				source_folder = os.path.join(self.directory1, serial_number)
@@ -544,18 +543,28 @@ class MainWindow(QMainWindow):
 
 			od6pkg_path = os.path.join(export_path, f"{serial_number}.od6pkg")
 
-			if os.path.exists(od6pkg_path):
+			archive_exists = os.path.exists(od6pkg_path)
+			if archive_exists:
 				progress.hide()
 				QApplication.processEvents()
 				user_choice = QMessageBox.question(
 					self,
 					self.tr("Conflict Detected"),
 					self.tr(f"The file '{serial_number}.od6pkg' already exists. Overwrite?"),
-					QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+					QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+					QMessageBox.StandardButton.No
 				)
-				progress.show()
 				if user_choice != QMessageBox.StandardButton.Yes:
-					continue
+					progress.close()
+					return
+
+			progress.show()
+			progress.setValue(i)
+			QApplication.processEvents()
+			if progress.wasCanceled():
+				break
+
+			if archive_exists:
 				os.remove(od6pkg_path)
 
 			try:
