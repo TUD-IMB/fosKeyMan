@@ -437,10 +437,7 @@ class MainWindow(QMainWindow):
 		if not file_paths:
 			return
 
-		progress = QProgressDialog(self.tr("Importing keyfiles..."), self.tr("Cancel"), 0, len(file_paths), self)
-		progress.setWindowModality(Qt.WindowModality.WindowModal)
-		progress.setMinimumDuration(0)
-		progress.setWindowTitle(self.tr("Progress"))
+		progress = None
 
 		try:
 			for i, source_path in enumerate(file_paths):
@@ -458,6 +455,9 @@ class MainWindow(QMainWindow):
 					conflict_path = check_path_dir1
 
 				if conflict_path:
+					if progress is not None:
+						progress.hide()
+						QApplication.processEvents()
 					user_choice = QMessageBox.question(
 						self,
 						self.tr("Conflict Detected"),
@@ -466,8 +466,15 @@ class MainWindow(QMainWindow):
 						QMessageBox.StandardButton.No
 					)
 					if user_choice != QMessageBox.StandardButton.Yes:
-						progress.close()
-						return
+						continue
+
+				if progress is None:
+					progress = QProgressDialog(
+						self.tr("Importing keyfiles..."), self.tr("Cancel"), 0, len(file_paths), self
+					)
+					progress.setWindowModality(Qt.WindowModality.WindowModal)
+					progress.setMinimumDuration(0)
+					progress.setWindowTitle(self.tr("Progress"))
 
 				progress.show()
 				progress.setValue(i)
@@ -489,7 +496,8 @@ class MainWindow(QMainWindow):
 					)
 					continue
 
-			progress.setValue(len(file_paths))
+			if progress is not None:
+				progress.setValue(len(file_paths))
 
 			# QMessageBox.information(
 			# 	self,
@@ -497,7 +505,8 @@ class MainWindow(QMainWindow):
 			# 	self.tr("Selected keyfiles have been imported to the deactivated directory.")
 			# )
 		except Exception as e:
-			progress.close()
+			if progress is not None:
+				progress.close()
 			QMessageBox.critical(self, self.tr("Error"), self.tr(f"An error occurred: {e}"))
 
 		self.setup_table()
@@ -536,10 +545,7 @@ class MainWindow(QMainWindow):
 		if not export_path:
 			return
 
-		progress = QProgressDialog(self.tr("Exporting keyfiles..."), self.tr("Cancel"), 0, len(checked_serial_numbers), self)
-		progress.setWindowModality(Qt.WindowModality.WindowModal)
-		progress.setMinimumDuration(0)
-		progress.setWindowTitle(self.tr("Progress"))
+		progress = None
 
 		for i, serial_number in enumerate(checked_serial_numbers):
 			source_folder = None
@@ -557,8 +563,9 @@ class MainWindow(QMainWindow):
 
 			archive_exists = os.path.exists(od6pkg_path)
 			if archive_exists:
-				progress.hide()
-				QApplication.processEvents()
+				if progress is not None:
+					progress.hide()
+					QApplication.processEvents()
 				user_choice = QMessageBox.question(
 					self,
 					self.tr("Conflict Detected"),
@@ -567,8 +574,15 @@ class MainWindow(QMainWindow):
 					QMessageBox.StandardButton.No
 				)
 				if user_choice != QMessageBox.StandardButton.Yes:
-					progress.close()
-					return
+					continue
+
+			if progress is None:
+				progress = QProgressDialog(
+					self.tr("Exporting keyfiles..."), self.tr("Cancel"), 0, len(checked_serial_numbers), self
+				)
+				progress.setWindowModality(Qt.WindowModality.WindowModal)
+				progress.setMinimumDuration(0)
+				progress.setWindowTitle(self.tr("Progress"))
 
 			progress.show()
 			progress.setValue(i)
@@ -586,7 +600,8 @@ class MainWindow(QMainWindow):
 				QMessageBox.warning(self, self.tr("Error"),
 									self.tr(f"Failed to export keyfile {serial_number}: {e}"))
 
-		progress.setValue(len(checked_serial_numbers))
+		if progress is not None:
+			progress.setValue(len(checked_serial_numbers))
 		# QMessageBox.information(self, self.tr("Success"), self.tr("Selected keyfiles exported successfully."))
 		self.reset_all_checkboxes()
 
