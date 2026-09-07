@@ -517,8 +517,11 @@ class MainWindow(QMainWindow):
 						QApplication.processEvents()
 					user_choice = QMessageBox.question(
 						self,
-						self.tr("Conflict Detected"),
-						self.tr(f"The folder '{base_name}' already exists. Overwrite?"),
+						self.tr("Confirm Import Overwrite"),
+						self.tr(
+							"All content in the local key file '%s' will be replaced and cannot be restored. "
+							"Are you sure you want to continue?"
+						) % base_name,
 						QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
 						QMessageBox.StandardButton.No
 					)
