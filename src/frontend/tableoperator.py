@@ -4,7 +4,7 @@ import dateparser
 
 from PySide6.QtCore import QDate
 from PySide6.QtGui import Qt
-from PySide6.QtWidgets import QMessageBox, QComboBox, QLineEdit, QDateEdit
+from PySide6.QtWidgets import QMessageBox, QComboBox, QLineEdit, QDateEdit, QPushButton
 from frontend.keystatus import ActivationStatus
 
 
@@ -88,7 +88,7 @@ class TableOperator:
 			match = True
 
 			for label_text, widget in filter_inputs.items():
-				if label_text in ["start", "end"]:
+				if label_text in ["start", "end", "date_toggle"]:
 					continue
 
 				if label_text in label_to_index:
@@ -167,5 +167,7 @@ class TableOperator:
 				elif label_text == "end":
 					widget.setDate(QDate.currentDate())
 				widget.setProperty("filterActive", False)
+			elif label_text == "date_toggle" and isinstance(widget, QPushButton):
+				widget.setChecked(False)
 		for row in range(self.table_widget.rowCount()):
 			self.table_widget.setRowHidden(row, False)

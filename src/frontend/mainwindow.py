@@ -155,9 +155,7 @@ class MainWindow(QMainWindow):
 		start_date_edit.setCalendarPopup(True)
 		start_date_edit.setDate(QDate(2000, 1, 1))
 		start_date_edit.setProperty("filterActive", False)
-		start_date_edit.dateChanged.connect(
-			lambda: start_date_edit.setProperty("filterActive", True)
-		)
+		start_date_edit.setEnabled(False)
 
 		end_label = QLabel(self.tr("End"), self)
 		end_date_edit = QDateEdit(self)
@@ -165,8 +163,20 @@ class MainWindow(QMainWindow):
 		end_date_edit.setCalendarPopup(True)
 		end_date_edit.setDate(QDate.currentDate())
 		end_date_edit.setProperty("filterActive", False)
-		end_date_edit.dateChanged.connect(
-			lambda: end_date_edit.setProperty("filterActive", True)
+		end_date_edit.setEnabled(False)
+
+		date_toggle = QPushButton(self.tr("Off"), self)
+		date_toggle.setCheckable(True)
+		date_toggle.toggled.connect(start_date_edit.setEnabled)
+		date_toggle.toggled.connect(end_date_edit.setEnabled)
+		date_toggle.toggled.connect(
+			lambda enabled: start_date_edit.setProperty("filterActive", enabled)
+		)
+		date_toggle.toggled.connect(
+			lambda enabled: end_date_edit.setProperty("filterActive", enabled)
+		)
+		date_toggle.toggled.connect(
+			lambda enabled: date_toggle.setText(self.tr("On") if enabled else self.tr("Off"))
 		)
 
 		date_layout.addWidget(start_label)
@@ -174,9 +184,11 @@ class MainWindow(QMainWindow):
 		date_layout.addWidget(end_label)
 		date_layout.addWidget(end_date_edit)
 
+		layout.addRow(QLabel(self.tr("lastEditDate"), self), date_toggle)
 		layout.addRow(date_container)
 		self.dynamic_filter_inputs["start"] = start_date_edit
 		self.dynamic_filter_inputs["end"] = end_date_edit
+		self.dynamic_filter_inputs["date_toggle"] = date_toggle
 
 	def connect_actions(self):
 		r"""
