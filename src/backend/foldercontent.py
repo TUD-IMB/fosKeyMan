@@ -238,6 +238,28 @@ class FolderContent:
 		else:
 			return None
 
+	def read_ior_for_key(self, key):
+		r"""Read the index of refraction stored in the sensor key."""
+		gage_segment = self.read_gage_segment(key) or {}
+		if gage_segment.get("IoR") is not None:
+			return gage_segment["IoR"]
+
+		od6ref_data = self.read_od6ref_file(key) or {}
+		return od6ref_data.get("sensorDataProcParams", {}).get("groupIndexOfRefraction")
+
+	def read_calibration_factor_for_key(self, key):
+		r"""Read the explicit or measurement-specific linear calibration factor."""
+		params = (self.read_od6ref_file(key) or {}).get("sensorDataProcParams", {})
+		if params.get("calibrationFactor") is not None:
+			return params["calibrationFactor"]
+
+		if str(params.get("sensorMeasurementType", "")).lower() == "temperature":
+			name = "temperatureCoeff (deg C/GHz 0-4)"
+		else:
+			name = "strainCoeff (ustrain/GHz 0-4)"
+		coefficients = params.get(name)
+		return coefficients[1] if isinstance(coefficients, list) and len(coefficients) > 1 else None
+
 	def read_metadata(self, key):
 		r"""
 		Read the content of the metadata.json file from the specified key file.

@@ -318,7 +318,10 @@ class MainWindow(QMainWindow):
 				table.commitData(editor)
 				table.closeEditor(editor, QAbstractItemDelegate.EndEditHint.NoHint)
 
-		read_only_columns = {"Status", "Serial Number", "Sensor Name", "Last Edit Date", "Sensor Length (m)"}
+		read_only_columns = {
+			"Status", "Serial Number", "Sensor Name", "Last Edit Date",
+			"Sensor Length (m)", "IoR", "Calibration Factor"
+		}
 
 		for row in range(table.rowCount()):
 			serial_number = table.item(row, 2).data(Qt.ItemDataRole.UserRole + 2)
@@ -853,7 +856,9 @@ class MainWindow(QMainWindow):
 
 		fixed_tail_columns = [
 			'Last Edit Date',
-			'Sensor Length (m)'
+			'Sensor Length (m)',
+			'IoR',
+			'Calibration Factor'
 		]
 
 		all_columns = fixed_columns + custom_columns + fixed_tail_columns
@@ -895,7 +900,10 @@ class MainWindow(QMainWindow):
 		self.ui.tableWidget.setRowCount(0)
 		self.populate_table()
 
-		read_only_columns = ['Status', 'Serial Number', 'Sensor Name', 'Last Edit Date', 'Sensor Length (m)']
+		read_only_columns = [
+			'Status', 'Serial Number', 'Sensor Name', 'Last Edit Date',
+			'Sensor Length (m)', 'IoR', 'Calibration Factor'
+		]
 		self.set_columns_read_only(read_only_columns)
 		self.set_columns_background_color(read_only_columns)
 
@@ -916,7 +924,7 @@ class MainWindow(QMainWindow):
 			return
 		text = item.text()
 		start_col = 4
-		end_col = max(table.columnCount() - 2, 4)
+		end_col = max(table.columnCount() - 4, 4)
 		self._bulk_edit_propagating = True
 		try:
 			for target in selected:
@@ -1019,8 +1027,10 @@ class MainWindow(QMainWindow):
 			edit_date = self.folder_content.get_last_edit_date(key)
 			edit_date_str = edit_date.strftime("%Y-%m-%d") if edit_date else ""
 
-			last_edit_idx = self.ui.tableWidget.columnCount() - 2
-			sensor_len_idx = self.ui.tableWidget.columnCount() - 1
+			last_edit_idx = self.ui.tableWidget.columnCount() - 4
+			sensor_len_idx = self.ui.tableWidget.columnCount() - 3
+			ior_idx = self.ui.tableWidget.columnCount() - 2
+			calibration_factor_idx = self.ui.tableWidget.columnCount() - 1
 
 			self.ui.tableWidget.item(row_idx, last_edit_idx).setText(edit_date_str)
 
@@ -1029,6 +1039,18 @@ class MainWindow(QMainWindow):
 			sensor_length_item.setData(
 				Qt.ItemDataRole.DisplayRole,
 				float(sensor_length) if sensor_length is not None else None
+			)
+
+			ior = self.folder_content.read_ior_for_key(key)
+			self.ui.tableWidget.item(row_idx, ior_idx).setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(ior) if ior is not None else None
+			)
+
+			calibration_factor = self.folder_content.read_calibration_factor_for_key(key)
+			self.ui.tableWidget.item(row_idx, calibration_factor_idx).setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(calibration_factor) if calibration_factor is not None else None
 			)
 
 			for i, col_name in enumerate(self.custom_columns):
@@ -1251,15 +1273,27 @@ class MainWindow(QMainWindow):
 
 			edit_date = self.folder_content.get_last_edit_date(serial_number)
 			edit_date_str = edit_date.strftime("%Y-%m-%d") if edit_date else ""
-			last_edit_idx = self.ui.tableWidget.columnCount() - 2
+			last_edit_idx = self.ui.tableWidget.columnCount() - 4
 			self.ui.tableWidget.item(row_index, last_edit_idx).setText(edit_date_str)
 
 			sensor_length = self.folder_content.read_sensor_length_for_key(serial_number)
-			sensor_len_idx = self.ui.tableWidget.columnCount() - 1
+			sensor_len_idx = self.ui.tableWidget.columnCount() - 3
 			sensor_length_item = self.ui.tableWidget.item(row_index, sensor_len_idx)
 			sensor_length_item.setData(
 				Qt.ItemDataRole.DisplayRole,
 				float(sensor_length) if sensor_length is not None else None
+			)
+
+			ior = self.folder_content.read_ior_for_key(serial_number)
+			self.ui.tableWidget.item(row_index, self.ui.tableWidget.columnCount() - 2).setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(ior) if ior is not None else None
+			)
+
+			calibration_factor = self.folder_content.read_calibration_factor_for_key(serial_number)
+			self.ui.tableWidget.item(row_index, self.ui.tableWidget.columnCount() - 1).setData(
+				Qt.ItemDataRole.DisplayRole,
+				float(calibration_factor) if calibration_factor is not None else None
 			)
 
 			if metadata:

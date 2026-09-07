@@ -39,7 +39,7 @@ class SearchAndReplaceDialog(QDialog):
 		self.ui.column_combo.clear()
 		self.ui.column_combo.addItem(self.tr("All metadata columns"), -1)
 		total_columns = self.table_widget.columnCount()
-		for col in range(4, max(total_columns - 2, 4)):
+		for col in range(4, max(total_columns - 4, 4)):
 			header_item = self.table_widget.horizontalHeaderItem(col)
 			if header_item:
 				self.ui.column_combo.addItem(header_item.text(), col)
@@ -51,7 +51,7 @@ class SearchAndReplaceDialog(QDialog):
 		target_column = self.ui.column_combo.currentData()
 		if target_column == -1:
 			start_col = 4
-			end_col = max(self.table_widget.columnCount() - 2, 4)
+			end_col = max(self.table_widget.columnCount() - 4, 4)
 			return range(start_col, end_col)
 		else:
 			return [int(target_column)]
@@ -163,7 +163,7 @@ class SearchAndReplaceDialog(QDialog):
 		for row in range(self.table_widget.rowCount()):
 			if target_column == -1:
 				start_col = 4
-				end_col = max(self.table_widget.columnCount() - 2, 4)
+				end_col = max(self.table_widget.columnCount() - 4, 4)
 				columns = range(start_col, end_col)
 			else:
 				columns = [int(target_column)]
