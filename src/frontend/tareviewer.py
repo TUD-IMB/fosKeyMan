@@ -34,7 +34,7 @@ class TareViewerDialog(QDialog):
         self.x_max = None
         self.selected_parent_dir = None
 
-        self.setWindowTitle(f"Tare Viewer - {self.serial_number}")
+        self.setWindowTitle(self.tr("Tare Viewer - {serial_number}").format(serial_number=self.serial_number))
 
         self.figure = Figure()
         self.canvas = FigureCanvas(self.figure)
@@ -50,7 +50,7 @@ class TareViewerDialog(QDialog):
         self.ui.plotScrollBar.setPageStep(1000)
         self.ui.plotScrollBar.setSingleStep(20)
         self.ui.plotScrollBar.setValue(0)
-        self.ui.plotScrollBar.setToolTip("Horizontal position")
+        self.ui.plotScrollBar.setToolTip(self.tr("Horizontal position"))
         self.ui.plotScrollBar.valueChanged.connect(self.on_scroll_pan)
 
         self.load_data()
@@ -64,16 +64,16 @@ class TareViewerDialog(QDialog):
         if not self.tares_data:
             self.figure.clear()
             ax = self.figure.add_subplot(111)
-            ax.set_title("No tare data")
+            ax.set_title(self.tr("No tare data"))
             ax.grid(True)
             self.canvas.draw()
-            QMessageBox.information(self, "Tare Viewer", "No tare files found for this sensor.")
+            QMessageBox.information(self, self.tr("Tare Viewer"), self.tr("No tare files found for this sensor."))
             return
 
         parent_dirs = sorted({t.get("parent_dir") for t in self.tares_data if t.get("parent_dir")})
         self.ui.comboBox.blockSignals(True)
         self.ui.comboBox.clear()
-        self.ui.comboBox.addItem("All Data", None)
+        self.ui.comboBox.addItem(self.tr("All Data"), None)
         for d in parent_dirs:
             self.ui.comboBox.addItem(d, d)
         self.ui.comboBox.setCurrentIndex(0)
@@ -92,8 +92,8 @@ class TareViewerDialog(QDialog):
         ax = self.ax
         self.figure.subplots_adjust(left=0.18, bottom=0.18)
         ax.grid(True)
-        ax.set_xlabel("Location (m)", fontsize=9)
-        ax.set_ylabel("Tare Value", fontsize=9)
+        ax.set_xlabel(self.tr("Location (m)"), fontsize=9)
+        ax.set_ylabel(self.tr("Tare Value"), fontsize=9)
 
         eff_max_points = min(10000, max(1, int(self.max_points / max(0.05, self.zoom_fraction))))
 
@@ -178,7 +178,7 @@ class TareViewerDialog(QDialog):
             ax.set_title(title_text)
             self.init_annotation()
         else:
-            ax.set_title("No Valid Data")
+            ax.set_title(self.tr("No Valid Data"))
             self.annot = None
 
         self.canvas.draw()
@@ -357,7 +357,7 @@ class TareViewerDialog(QDialog):
                 return
 
         self.annot.xy = (x, y)
-        self.annot.set_text(f"Location: {x:.4f}\nValue: {y:.2f}")
+        self.annot.set_text(self.tr("Location: {x:.4f}\nValue: {y:.2f}").format(x=x, y=y))
         self.annot.set_visible(True)
         self.canvas.draw_idle()
 

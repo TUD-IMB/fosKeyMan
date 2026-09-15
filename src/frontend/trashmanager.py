@@ -101,7 +101,7 @@ class TrashManager(QDialog):
 		confirm = QMessageBox.question(
 			self,
 			self.tr("Confirm Deletion"),
-			self.tr(f"Are you sure you want to permanently delete keyfile '{key}'?"),
+			self.tr("Are you sure you want to permanently delete keyfile '{key}'?").format(key=key),
 			QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
 		)
 

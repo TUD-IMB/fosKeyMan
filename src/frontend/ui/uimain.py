@@ -375,7 +375,7 @@ class Ui_MainWindow(object):
 #if QT_CONFIG(tooltip)
         self.cancelButton.setToolTip(QCoreApplication.translate("MainWindow", u"Clear filter and reset", None))
 #endif // QT_CONFIG(tooltip)
-        self.cancelButton.setText(QCoreApplication.translate("MainWindow", u"Cancel", None))
+        self.cancelButton.setText(QCoreApplication.translate("MainWindow", u"Reset", None))
 #if QT_CONFIG(tooltip)
         self.filterButton.setToolTip(QCoreApplication.translate("MainWindow", u"Apply filter based on the entered criteria", None))
 #endif // QT_CONFIG(tooltip)

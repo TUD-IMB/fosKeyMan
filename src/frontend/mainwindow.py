@@ -21,7 +21,7 @@ from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QTableWidgetItem, QHeaderView, QDialog, \
 	QFileDialog, QPushButton, QWidget, QHBoxLayout, QLabel, QVBoxLayout, QLineEdit, QComboBox, QDateEdit, \
 	QProgressDialog, QInputDialog, QAbstractItemView, QAbstractItemDelegate
-from PySide6.QtCore import QTranslator, Qt, QCoreApplication, QSize, QDate
+from PySide6.QtCore import QTranslator, Qt, QCoreApplication, QSize, QDate, QLibraryInfo
 
 from frontend.columnconfigurator import ColumnConfigurator
 from frontend.metadataeditor import MetadataEditor
@@ -67,6 +67,7 @@ class MainWindow(QMainWindow):
 		self.config_manager = ConfigManager(file_path('fosKeyManConfig.json'))
 		self.directory1, self.directory2, self.directory3, self.language, self.custom_columns = self.config_manager.check_and_load_previous_config()
 		self.translator = QTranslator(self)
+		self.qt_translator = QTranslator(self)
 		self.table_operator = TableOperator(self.ui.tableWidget)
 		self.connect_actions()
 		self.hover_info = HoverInfo(self.ui.tableWidget, self)
@@ -419,7 +420,7 @@ class MainWindow(QMainWindow):
 					csv_file.write(separator.join(row_data) + "\n")
 		
 		except Exception as e:
-			QMessageBox.warning(self, "Export Failed", f"An error occurred: {str(e)}")
+			QMessageBox.warning(self, self.tr("Export Failed"), self.tr("An error occurred: {e}").format(e=e))
 
 	def _get_version_info(self):
 		"""Read build-time version metadata, falling back to Git when running from source."""
@@ -456,22 +457,22 @@ class MainWindow(QMainWindow):
 		version, release_date = self._get_version_info()
 
 		dialog = QDialog(self)
-		dialog.setWindowTitle("About")
+		dialog.setWindowTitle(self.tr("About"))
 		dialog.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
 		layout = QVBoxLayout(dialog)
 		svg_logo = QSvgWidget(resource_path('resources/foskeyman_logo_long.svg'))
 		layout.addWidget(svg_logo, alignment=Qt.AlignmentFlag.AlignCenter)
-		info_label = QLabel(f"Version: {version}\nRelease Date: {release_date}")
+		info_label = QLabel(self.tr("Version: {version}\nRelease Date: {release_date}").format(version=version, release_date=release_date))
 		info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 		layout.addWidget(info_label)
-		author_label = QLabel(f"Authors:\nBertram Richter\nXiaoli Song")
+		author_label = QLabel(self.tr("Authors:") + "\nBertram Richter\nXiaoli Song")
 		author_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 		layout.addWidget(author_label)
 		copyright_label = QLabel(f"Copyright:\nInstitut für Massivbau\nTechnische Universität Dresden")
 		copyright_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 		layout.addWidget(copyright_label)
 		license_label = QLabel(
-			"License:\nThis software is licensed under the GNU General Public License (GPL) Version 3, 29  June  2007."
+			self.tr("License:\nThis software is licensed under the GNU General Public License (GPL) Version 3, 29 June 2007.")
 			)
 		license_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 		license_label.setWordWrap(True)
@@ -552,7 +553,7 @@ class MainWindow(QMainWindow):
 					QMessageBox.warning(
 						self,
 						self.tr("Invalid File"),
-						self.tr(f"File '{item_name}' is not a valid .od6pkg archive and will be skipped.")
+						self.tr("File '{item_name}' is not a valid .od6pkg archive and will be skipped.").format(item_name=item_name)
 					)
 					continue
 
@@ -567,7 +568,7 @@ class MainWindow(QMainWindow):
 		except Exception as e:
 			if progress is not None:
 				progress.close()
-			QMessageBox.critical(self, self.tr("Error"), self.tr(f"An error occurred: {e}"))
+			QMessageBox.critical(self, self.tr("Error"), self.tr("An error occurred: {e}").format(e=e))
 
 		self.setup_table()
 
@@ -616,7 +617,7 @@ class MainWindow(QMainWindow):
 
 			if not source_folder or not os.path.exists(source_folder):
 				QMessageBox.warning(self, self.tr("Error"),
-									self.tr(f"Source folder for keyfile {serial_number} does not exist."))
+									self.tr("Source folder for keyfile {serial_number} does not exist.").format(serial_number=serial_number))
 				continue
 
 			od6pkg_path = os.path.join(export_path, f"{serial_number}.od6pkg")
@@ -629,7 +630,7 @@ class MainWindow(QMainWindow):
 				user_choice = QMessageBox.question(
 					self,
 					self.tr("Conflict Detected"),
-					self.tr(f"The file '{serial_number}.od6pkg' already exists. Overwrite?"),
+					self.tr("The file '{serial_number}.od6pkg' already exists. Overwrite?").format(serial_number=serial_number),
 					QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
 					QMessageBox.StandardButton.No
 				)
@@ -658,7 +659,7 @@ class MainWindow(QMainWindow):
 				logging.info(f"Keyfile {serial_number} exported and packaged to {od6pkg_path}.")
 			except Exception as e:
 				QMessageBox.warning(self, self.tr("Error"),
-									self.tr(f"Failed to export keyfile {serial_number}: {e}"))
+									self.tr("Failed to export keyfile {serial_number}: {e}").format(serial_number=serial_number, e=e))
 
 		if progress is not None:
 			progress.setValue(len(checked_serial_numbers))
@@ -735,7 +736,7 @@ class MainWindow(QMainWindow):
 		"""
 		self.key_handler = KeyHandler(self.directory1, self.directory2, self.directory3)
 		if not self.key_handler.check_directories():
-			QMessageBox.warning(self, "Error", self.tr("Directory validation failure"))
+			QMessageBox.warning(self, self.tr("Error"), self.tr("Directory validation failure"))
 			return
 		self.folder_content = FolderContent(self.directory1, self.directory2)
 		self.setup_table()
@@ -867,7 +868,12 @@ class MainWindow(QMainWindow):
 		all_columns = fixed_columns + custom_columns + fixed_tail_columns
 
 		self.ui.tableWidget.setColumnCount(len(all_columns))
-		self.ui.tableWidget.setHorizontalHeaderLabels(all_columns)
+		self.ui.tableWidget.setHorizontalHeaderLabels([
+			' ', self.tr("Status"), self.tr("Serial Number"), self.tr("Sensor Name")
+		] + custom_columns + [
+			self.tr("Last Edit Date"), self.tr("Sensor Length (m)"),
+			'IoR', self.tr("Calibration Factor")
+		])
 
 		for i, name in enumerate(all_columns):
 			header_item = self.ui.tableWidget.horizontalHeaderItem(i)
@@ -884,6 +890,10 @@ class MainWindow(QMainWindow):
 			}
 			QTableWidget {
 				gridline-color: grey;
+			}
+			QTableWidget::item:selected {
+				background-color: #0078d4;
+				color: white;
 			}
 		""")
 		self.ui.tableWidget.setColumnWidth(0, 10)
@@ -1144,11 +1154,14 @@ class MainWindow(QMainWindow):
 		\param language (str): The target language, either 'English' or 'German'.
 		"""
 		if language == 'german':
+			self.qt_translator.load('qtbase_de', QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath))
+			QApplication.instance().installTranslator(self.qt_translator)
 			# self.translator.load(os.path.join(os.path.dirname(__file__), '../resources/translations/Translate_DE.qm'))
 			translation_path = resource_path('resources/translations/Translate_DE.qm')
 			self.translator.load(translation_path)
 			QApplication.instance().installTranslator(self.translator)
 		elif language == 'english':
+			QApplication.instance().removeTranslator(self.qt_translator)
 			QApplication.instance().removeTranslator(self.translator)
 		self.populate_search_combobox()
 		self.ui.retranslateUi(self)

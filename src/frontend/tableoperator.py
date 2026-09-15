@@ -2,7 +2,7 @@ import fnmatch
 from datetime import datetime
 import dateparser
 
-from PySide6.QtCore import QDate
+from PySide6.QtCore import QDate, QCoreApplication
 from PySide6.QtGui import Qt
 from PySide6.QtWidgets import QMessageBox, QComboBox, QLineEdit, QDateEdit, QPushButton
 from frontend.keystatus import ActivationStatus
@@ -38,7 +38,9 @@ class TableOperator:
 		if selected_row != -1:
 			self.table_widget.removeRow(selected_row)
 		else:
-			QMessageBox.warning(None, "Warning", "Please select a line first")
+			QMessageBox.warning(self.table_widget,
+				QCoreApplication.translate("TableOperator", "Warning"),
+				QCoreApplication.translate("TableOperator", "Please select a line first"))
 
 	def check_all_boxes(self):
 		r"""

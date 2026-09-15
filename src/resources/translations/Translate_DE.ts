@@ -4,6 +4,10 @@
 <context>
     <name>Column</name>
     <message>
+        <source>Load from json file.</source>
+        <translation>Aus JSON-Datei laden.</translation>
+    </message>
+    <message>
         <location filename="../ui/column.ui" line="20"/>
         <source>Table Column</source>
         <translation>Tabellenspalte</translation>
@@ -442,6 +446,34 @@
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Export Metadata Table</source>
+        <translation>Metadatentabelle exportieren</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Export Failed</source>
+        <translation>Export fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Version: {version}
+Release Date: {release_date}</source>
+        <translation>Version: {version}
+Veröffentlichungsdatum: {release_date}</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Autoren:</translation>
+    </message>
+    <message>
+        <source>License:
+This software is licensed under the GNU General Public License (GPL) Version 3, 29 June 2007.</source>
+        <translation>Lizenz:
+Diese Software steht unter der GNU General Public License (GPL), Version 3 vom 29. Juni 2007.</translation>
+    </message>
     <message>
         <source>LoKeyMan</source>
         <translation type="obsolete">LoKeyMan</translation>
@@ -932,6 +964,10 @@
         <translation>Sensorlänge (m)</translation>
     </message>
     <message>
+        <source>Calibration Factor</source>
+        <translation>Kalibrierfaktor</translation>
+    </message>
+    <message>
         <location filename="../../frontend/mainwindow.py" line="958"/>
         <location filename="../../frontend/mainwindow.py" line="973"/>
         <source>Search Selected</source>
@@ -1172,6 +1208,53 @@
         <location filename="../ui/main.ui" line="14"/>
         <source>fosKeyMan</source>
         <translation>fosKeyMan</translation>
+    </message>
+    <message>
+        <location filename="../ui/main.ui" line="500"/>
+        <location filename="../ui/main.ui" line="503"/>
+        <source>Search and Replace</source>
+        <translation>Suchen und Ersetzen</translation>
+    </message>
+    <message>
+        <location filename="../ui/main.ui" line="515"/>
+        <source>Tare Viewer</source>
+        <translation>Tare Viewer</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="254"/>
+        <source>Please select a sensor to view tares.</source>
+        <translation>Bitte wählen Sie einen Sensor aus, um die Tarawerte anzuzeigen.</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="258"/>
+        <source>Please select only one sensor at a time for Tare Viewer.</source>
+        <translation>Bitte wählen Sie für den Tare Viewer jeweils nur einen Sensor aus.</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="520"/>
+        <source>Confirm Import Overwrite</source>
+        <translation>Überschreiben beim Import bestätigen</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="522"/>
+        <source>All content in the local key file &apos;%s&apos; will be replaced and cannot be restored. Are you sure you want to continue?</source>
+        <translation>Der gesamte Inhalt der lokalen Schlüsseldatei &apos;%s&apos; wird ersetzt und kann nicht wiederhergestellt werden. Möchten Sie wirklich fortfahren?</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="187"/>
+        <source>lastEditDate</source>
+        <translation>Letztes Bearbeitungsdatum</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="179"/>
+        <source>On</source>
+        <translation>Ein</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/mainwindow.py" line="168"/>
+        <location filename="../../frontend/mainwindow.py" line="179"/>
+        <source>Off</source>
+        <translation>Aus</translation>
     </message>
 </context>
 <context>
@@ -1415,6 +1498,18 @@
 </context>
 <context>
     <name>MetadataEditor</name>
+    <message>
+        <source>Serial Number: </source>
+        <translation>Seriennummer: </translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Weiter</translation>
+    </message>
     <message>
         <location filename="../../frontend/metadataeditor.py" line="130"/>
         <source>Input Error</source>
@@ -1725,6 +1820,173 @@
         <location filename="../../frontend/trashmanager.py" line="104"/>
         <source>Are you sure you want to permanently delete keyfile &apos;{key}&apos;?</source>
         <translation>Möchten Sie die Schlüsseldatei &apos;{key}&apos; wirklich dauerhaft löschen?</translation>
+    </message>
+</context>
+<context>
+    <name>SearchAndReplaceDialog</name>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="21"/>
+        <location filename="../../frontend/searchandreplacedialog.py" line="182"/>
+        <source>Search and Replace</source>
+        <translation>Suchen und Ersetzen</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="40"/>
+        <source>All metadata columns</source>
+        <translation>Alle Metadatenspalten</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="67"/>
+        <location filename="../../frontend/searchandreplacedialog.py" line="156"/>
+        <source>Error</source>
+        <translation>Fehler</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="67"/>
+        <location filename="../../frontend/searchandreplacedialog.py" line="156"/>
+        <source>Search text cannot be empty.</source>
+        <translation>Der Suchtext darf nicht leer sein.</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="81"/>
+        <source>Info</source>
+        <translation>Information</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="81"/>
+        <source>No rows/columns to search.</source>
+        <translation>Keine Zeilen oder Spalten zum Durchsuchen vorhanden.</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="111"/>
+        <location filename="../../frontend/searchandreplacedialog.py" line="123"/>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="112"/>
+        <source>End of table reached. Continue from top?</source>
+        <translation>Tabellenende erreicht. Am Anfang fortfahren?</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="123"/>
+        <source>No matches found.</source>
+        <translation>Keine Übereinstimmungen gefunden.</translation>
+    </message>
+    <message>
+        <location filename="../../frontend/searchandreplacedialog.py" line="183"/>
+        <source>Replaced content in {count} cells.</source>
+        <translation>Inhalt in {count} Zellen ersetzt.</translation>
+    </message>
+</context>
+<context>
+    <name>TareViewerDialog</name>
+    <message>
+        <source>Tare Viewer</source>
+        <translation>Tare Viewer</translation>
+    </message>
+    <message>
+        <source>Tare Viewer - {serial_number}</source>
+        <translation>Tare Viewer - {serial_number}</translation>
+    </message>
+    <message>
+        <source>No tare data</source>
+        <translation>Keine Taradaten</translation>
+    </message>
+    <message>
+        <source>No tare files found for this sensor.</source>
+        <translation>Für diesen Sensor wurden keine Taradateien gefunden.</translation>
+    </message>
+    <message>
+        <source>No Valid Data</source>
+        <translation>Keine gültigen Daten</translation>
+    </message>
+    <message>
+        <source>Horizontal position</source>
+        <translation>Horizontale Position</translation>
+    </message>
+    <message>
+        <source>Location (m)</source>
+        <translation>Position (m)</translation>
+    </message>
+    <message>
+        <source>Tare Value</source>
+        <translation>Tarawert</translation>
+    </message>
+    <message>
+        <source>Location: {x:.4f}
+Value: {y:.2f}</source>
+        <translation>Position: {x:.4f}
+Wert: {y:.2f}</translation>
+    </message>
+    <message>
+        <location filename="../ui/tare_viewer.ui" line="14"/>
+        <source>Dialog</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <location filename="../ui/tare_viewer.ui" line="22"/>
+        <source>Tare Readings</source>
+        <translation>Tarawerte</translation>
+    </message>
+    <message>
+        <location filename="../ui/tare_viewer.ui" line="42"/>
+        <source>Display Range:</source>
+        <translation>Anzeigebereich:</translation>
+    </message>
+    <message>
+        <location filename="../ui/tare_viewer.ui" line="56"/>
+        <source>All Data</source>
+        <translation>Alle Daten</translation>
+    </message>
+</context>
+<context>
+    <name>searchandreplace</name>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="14"/>
+        <source>Dialog</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="29"/>
+        <source>Find Next</source>
+        <translation>Weitersuchen</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="36"/>
+        <source>Replace</source>
+        <translation>Ersetzen</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="43"/>
+        <source>Replace All</source>
+        <translation>Alle ersetzen</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="62"/>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="72"/>
+        <source>Replace with</source>
+        <translation>Ersetzen durch</translation>
+    </message>
+    <message>
+        <location filename="../ui/searchandreplace.ui" line="82"/>
+        <source>Column</source>
+        <translation>Spalte</translation>
+    </message>
+</context>
+<context>
+    <name>TableOperator</name>
+    <message>
+        <source>Warning</source>
+        <translation>Warnung</translation>
+    </message>
+    <message>
+        <source>Please select a line first</source>
+        <translation>Bitte wählen Sie zuerst eine Zeile aus.</translation>
     </message>
 </context>
 </TS>

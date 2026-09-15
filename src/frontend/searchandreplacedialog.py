@@ -26,6 +26,9 @@ class SearchAndReplaceDialog(QDialog):
 		)
 
 		self.populate_columns()
+		self._search_started = False
+		self.ui.find_edit.textChanged.connect(self.reset_search)
+		self.ui.column_combo.currentIndexChanged.connect(self.reset_search)
 
 		self.ui.findnext_button.clicked.connect(self.find_next)
 		self.ui.replace_button.clicked.connect(self.perform_replace_one)
@@ -56,6 +59,10 @@ class SearchAndReplaceDialog(QDialog):
 		else:
 			return [int(target_column)]
 
+	def reset_search(self):
+		"""Start a new search at the top when the text or scope changes."""
+		self._search_started = False
+
 	def find_next(self):
 		r"""
 		Search for the next occurrence of the text.
@@ -82,7 +89,7 @@ class SearchAndReplaceDialog(QDialog):
 			return False
 
 		start_index = 0
-		if curr_row != -1 and curr_col != -1:
+		if self._search_started and curr_row != -1 and curr_col != -1:
 			curr = (curr_row, curr_col)
 			found_idx = -1
 			for i, (r, c) in enumerate(cells_to_check):
@@ -100,25 +107,18 @@ class SearchAndReplaceDialog(QDialog):
 				else:
 					start_index = len(cells_to_check)
 
-		for i in range(start_index, len(cells_to_check)):
+		for offset in range(len(cells_to_check)):
+			i = (start_index + offset) % len(cells_to_check)
 			r, c = cells_to_check[i]
 			item = self.table_widget.item(r, c)
 			if item and search_text in item.text():
+				self.table_widget.clearSelection()
 				self.table_widget.setCurrentCell(r, c)
+				item.setSelected(True)
 				self.table_widget.scrollToItem(item)
+				self.table_widget.horizontalScrollBar().setValue(0)
+				self._search_started = True
 				return True
-
-		reply = QMessageBox.question(self, self.tr("Search"),
-									 self.tr("End of table reached. Continue from top?"),
-									 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-		if reply == QMessageBox.StandardButton.Yes:
-			for i in range(0, start_index):
-				r, c = cells_to_check[i]
-				item = self.table_widget.item(r, c)
-				if item and search_text in item.text():
-					self.table_widget.setCurrentCell(r, c)
-					self.table_widget.scrollToItem(item)
-					return True
 
 		QMessageBox.information(self, self.tr("Search"), self.tr("No matches found."))
 		return False
