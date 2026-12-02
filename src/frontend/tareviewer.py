@@ -1,5 +1,5 @@
 from PySide6.QtWidgets import QApplication, QDialog, QVBoxLayout, QMessageBox
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QEvent
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 import math
@@ -20,6 +20,7 @@ class TareViewerDialog(QDialog):
         super().__init__(parent)
         self.ui = Ui_TareViewerDialog()
         self.ui.setupUi(self)
+        self.setWindowFlags(self.windowFlags() | Qt.WindowType.WindowMinMaxButtonsHint)
 
         self.serial_number = serial_number
 
@@ -32,7 +33,7 @@ class TareViewerDialog(QDialog):
         self.pan_fraction = 0.0
         self.x_min = None
         self.x_max = None
-        self.selected_parent_dir = None
+        self.selected_parent_dirs = None
 
         self.setWindowTitle(self.tr("Tare Viewer - {serial_number}").format(serial_number=self.serial_number))
 
@@ -43,7 +44,11 @@ class TareViewerDialog(QDialog):
         layout.addWidget(self.canvas)
         self.ui.plotContainer.setLayout(layout)
 
-        self.ui.comboBox.currentIndexChanged.connect(self.update_range)
+        self.ui.comboBox.setEditable(True)
+        self.ui.comboBox.lineEdit().setReadOnly(True)
+        self.ui.comboBox.installEventFilter(self)
+        self.ui.comboBox.lineEdit().installEventFilter(self)
+        self.ui.comboBox.view().viewport().installEventFilter(self)
         self.canvas.mpl_connect("motion_notify_event", self.on_mouse_move)
         self.canvas.mpl_connect("scroll_event", self.on_wheel_zoom)
         self.ui.plotScrollBar.setRange(0, 0)
@@ -76,11 +81,13 @@ class TareViewerDialog(QDialog):
         self.ui.comboBox.addItem(self.tr("All Data"), None)
         for d in parent_dirs:
             self.ui.comboBox.addItem(d, d)
-        self.ui.comboBox.setCurrentIndex(0)
+        for i in range(self.ui.comboBox.count()):
+            item = self.ui.comboBox.model().item(i)
+            item.setCheckable(True)
+            item.setCheckState(Qt.CheckState.Checked)
         self.ui.comboBox.blockSignals(False)
-        self.selected_parent_dir = None
 
-        self.update_plot()
+        self.update_range()
 
     def update_plot(self):
         r"""
@@ -102,7 +109,7 @@ class TareViewerDialog(QDialog):
         has_plot = False
         tares_to_plot = [
             tare for tare in self.tares_data
-            if tare and "data" in tare and (self.selected_parent_dir is None or tare.get("parent_dir") == self.selected_parent_dir)
+            if tare and "data" in tare and (self.selected_parent_dirs is None or tare.get("parent_dir") in self.selected_parent_dirs)
         ]
         for tare in tares_to_plot:
             data = tare["data"]
@@ -168,27 +175,60 @@ class TareViewerDialog(QDialog):
                 self.x_min = None
                 self.x_max = None
             parent_dirs = {t.get("parent_dir") for t in tares_to_plot if t.get("parent_dir")}
-            if self.selected_parent_dir:
-                title_text = self.selected_parent_dir
-            else:
-                title_text = ", ".join(sorted(parent_dirs)) if parent_dirs else self.serial_number
+            title_text = ", ".join(sorted(parent_dirs)) if parent_dirs else self.serial_number
             self.apply_view()
             self._sync_scrollbar()
             ax.legend()
             ax.set_title(title_text)
             self.init_annotation()
         else:
-            ax.set_title(self.tr("No Valid Data"))
+            self.x_min = None
+            self.x_max = None
+            ax.set_title("" if not tares_to_plot else self.tr("No Valid Data"))
             self.annot = None
 
         self.canvas.draw()
+
+    def eventFilter(self, obj, event):
+        t = event.type()
+        if obj is self.ui.comboBox.view().viewport() and t == QEvent.Type.MouseButtonRelease:
+            index = self.ui.comboBox.view().indexAt(event.position().toPoint())
+            if index.isValid():
+                self._toggle_range_item(index.row())
+                return True
+        elif obj is self.ui.comboBox.lineEdit() and t == QEvent.Type.MouseButtonPress:
+            self.ui.comboBox.showPopup()
+            return True
+        elif obj is self.ui.comboBox and t == QEvent.Type.Wheel:
+            return True
+        return super().eventFilter(obj, event)
+
+    def _toggle_range_item(self, row):
+        model = self.ui.comboBox.model()
+        if row == 0:
+            state = Qt.CheckState.Unchecked if model.item(0).checkState() == Qt.CheckState.Checked else Qt.CheckState.Checked
+            for i in range(model.rowCount()):
+                model.item(i).setCheckState(state)
+        else:
+            item = model.item(row)
+            item.setCheckState(Qt.CheckState.Unchecked if item.checkState() == Qt.CheckState.Checked else Qt.CheckState.Checked)
+            all_on = all(model.item(i).checkState() == Qt.CheckState.Checked for i in range(1, model.rowCount()))
+            model.item(0).setCheckState(Qt.CheckState.Checked if all_on else Qt.CheckState.Unchecked)
+        self.update_range()
 
     def update_range(self):
         r"""
         Handle changes of the Display Range combobox (tare directory filter).
         """
-        data = self.ui.comboBox.currentData()
-        self.selected_parent_dir = data
+        model = self.ui.comboBox.model()
+        all_on = model.item(0).checkState() == Qt.CheckState.Checked
+        checked = [
+            model.item(i).data(Qt.ItemDataRole.UserRole)
+            for i in range(1, model.rowCount())
+            if model.item(i).checkState() == Qt.CheckState.Checked
+        ]
+        self.selected_parent_dirs = None if all_on else set(checked)
+        self.ui.comboBox.lineEdit().setText(self.tr("All Data") if all_on else ", ".join(checked))
         self.update_plot()
 
     def apply_view(self):
