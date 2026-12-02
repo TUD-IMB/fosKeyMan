@@ -62,6 +62,7 @@ In der Spalte Info gibt es zwei Arten von Feldern:
 Alle Änderungen werden in der zugehörigen Datei `metadata.json` gespeichert.
 
 Um Metadaten zu bearbeiten, geben Sie die gewünschten Werte direkt in die bearbeitbaren (weißen) Zellen ein.  
+Sie können auch mehrere bearbeitbare Zellen gleichzeitig markieren und eine davon ändern, um denselben Wert auf alle markierten Zellen anzuwenden (Massenbearbeitung).  
 Klicken Sie anschließend auf die Schaltfläche **Speichern** in der oberen Symbolleiste, um die Änderungen zu übernehmen und zu speichern.
 
 ![Table Edit](./imagesde/edit.png)
@@ -118,9 +119,9 @@ Außerdem können Sie durch Klicken auf einen Spaltenkopf die Tabelle nach den W
 
 Sie können Schlüsseldateien aus externen Quellen importieren oder ausgewählte Schlüsseldateien exportieren über **Sensoren → Schlüsseldateien importieren/exportieren**.
 
-- Schlüsseldateien importieren: Importieren Sie `.od6pkg`-Schlüsseldatei-Pakete aus anderen Verzeichnissen in das *deaktivierte* Verzeichnis. Die Dateien werden beim Importvorgang automatisch in Ordner entpackt.
+- Schlüsseldateien importieren: Importieren Sie `.od6pkg`-Schlüsseldatei-Pakete aus anderen Verzeichnissen in das *deaktivierte* Verzeichnis. Die Dateien werden beim Importvorgang automatisch in Ordner entpackt. Falls lokal bereits eine gleichnamige Schlüsseldatei existiert, erscheint vor dem Überschreiben eine Bestätigungsabfrage.
 
-- Schlüsseldateien exportieren: Exportieren Sie ausgewählte Schlüsseldateien (aus den aktivierten oder deaktivierten Verzeichnissen) in ein Zielverzeichnis. Die ausgewählten Ordner werden beim Export automatisch zu `.od6pkg`-Dateien gepackt.
+- Schlüsseldateien exportieren: Exportieren Sie ausgewählte Schlüsseldateien (aus den aktivierten oder deaktivierten Verzeichnissen) in ein Zielverzeichnis. Die ausgewählten Ordner (einschließlich leerer Unterordner) werden beim Export automatisch zu `.od6pkg`-Dateien gepackt.
 
 ### Verwaltung gelöschter Schlüsseldateien
 
@@ -152,6 +153,19 @@ Sie können eine Schlüsseldatei auswählen, um den geschützten `Sensor Name` �
 ![Rename Sensor](./imagesde/rename.png)
 
 
+### Suchen und Ersetzen
+
+Klicken Sie in der Symbolleiste auf **Suchen und Ersetzen**, um Text in bearbeitbaren Metadaten-Spalten (alle Metadaten-Spalten oder eine bestimmte Spalte) zu suchen und Treffer einzeln (**Ersetzen**) oder vollständig (**Alle ersetzen**) zu ersetzen. Klicken Sie anschließend in der Symbolleiste auf **Speichern**, um die Änderungen zu sichern.
+
+
+### Tare Viewer
+
+Wählen Sie einen einzelnen Sensor aus (über das Kontrollkästchen oder die Tabellenzeile) und klicken Sie in der Symbolleiste auf **Tare Viewer**, um die gespeicherten Tarawerte in einem interaktiven `matplotlib`-Diagramm anzuzeigen.
+
+- **Anzeigebereich**: Über das Auswahlmenü mit Kontrollkästchen können beliebige Unterverzeichnisse frei kombiniert oder über **Alle Daten** alle Einträge gemeinsam an- bzw. abgewählt werden.
+- **Navigation & Anzeige**: Mit `Strg` + Mausrad lässt sich horizontal um den Cursor zoomen, mit dem Mausrad oder der horizontalen Bildlaufleiste verschieben; beim Überfahren der Kurven werden Position und Wert angezeigt, und das Fenster lässt sich beliebig vergrößern bzw. maximieren.
+
+
 ### Tool-Panel
 
 Standardmäßig werden auf der rechten Seite der Benutzeroberfläche drei Tool-Panels bereitgestellt.  
@@ -159,7 +173,7 @@ Sie können jedes Panel bei Bedarf über die Symbolleiste oder über **Ansicht �
 
 - **Informations-Panel**: Zeigt detaillierte Metadaten zur ausgewählten Tabellenzelle an, extrahiert aus der zugehörigen JSON-Datei.  
   Wenn Sie auf eine Zelle in der Tabelle klicken, zeigt dieses Panel automatisch die entsprechenden Informationen an.
-- **Inhaltsfilter-Panel**: Ermöglicht das Filtern des Tabelleninhalts anhand verschiedener Spaltenüberschriften, mit Unterstützung für Platzhalter (Wildcards).
+- **Inhaltsfilter-Panel**: Ermöglicht das Filtern des Tabelleninhalts anhand verschiedener Spaltenüberschriften, mit Unterstützung für Platzhalter (Wildcards) sowie einem **Ein/Aus**-Schalter für den Datumsbereichsfilter (`Letztes Bearbeitungsdatum`).
 - **Volltextsuch-Panel**: Aktiviert die Volltextsuche in einer ausgewählten Schlüsseldatei oder – falls keines ausgewählt ist – über alle Schlüsseldateien hinweg.
 
 Diese Tool-Panels können frei gezogen und an jeder Seite der Hauptoberfläche positioniert werden – oben, unten, links oder rechts.  
@@ -191,13 +205,16 @@ Die Schlüsseldatei-Tabelle enthält standardmäßig die folgenden Spalten:
 | Installation               | str      | Art der Installation des DFOS am/im Prüfkörper             |
 | Note                       | str      | Ausführliche Beschreibung des Sensors und seiner Anwendung |
 | Letztes Bearbeitungsdatum  | str      | Datum der letzten Änderung an der Sensor-Datei             |
-| Sensorlänge                | str      | Physikalische Länge des Sensors                            |
+| Sensorlänge (m)            | float    | Physikalische Länge des Sensors in Metern (nur lesbar)     |
+| IoR                        | float    | Brechungsindex der Faser (nur lesbar)                      |
+| Kalibrierfaktor            | float    | Linearer Kalibrierfaktor des Sensors (nur lesbar)          |
 | ...                        | ...      | Optional weitere Daten (wird fortgesetzt)                  |
 
 ## Software-Stack
 
 - Backend/Logik: Python3  
-- Frontend: Qt6 / PySide6
+- Frontend: Qt6 / PySide6  
+- Diagramme: Matplotlib
 
 ## Autoren
 Bertram Richter und Xiaoli Song

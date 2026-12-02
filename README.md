@@ -55,6 +55,7 @@ In the Info column, there are two types of fields:
 Any changes will be saved to the corresponding `metadata.json` file.
 
 To edit metadata, simply type directly into the editable (white) cells.
+You can also select multiple editable cells and edit one of them to apply the same value to all selected cells at once (bulk editing).
 Once you're done, click the **Save** button in the top toolbar to apply and store your changes.
 
 ![Table Edit](./doc/imagesen/edit.png)
@@ -110,9 +111,9 @@ Additionally, clicking on a column header will sort the table based on the value
 
 You can import keyfiles from external locations or export selected ones via **Sensors → Import/Export Keyfiles**.
 
-- Import Keyfiles: Import `.od6pkg` keyfile packages from other locations into the *deactivated* directory. The files will be automatically extracted into folders during the import process.
+- Import Keyfiles: Import `.od6pkg` keyfile packages from other locations into the *deactivated* directory. The files will be automatically extracted into folders during the import process. If a keyfile with the same name already exists locally, a confirmation dialog prompts before overwriting it.
 
-- Export Keyfiles: Export selected keyfiles (from either the activated or deactivated directories) to a target location. The selected folders will be automatically packaged into `.od6pkg` files during the export process.
+- Export Keyfiles: Export selected keyfiles (from either the activated or deactivated directories) to a target location. The selected folders (including empty subdirectories) will be automatically packaged into `.od6pkg` files during the export process.
 
 
 ### Deleted Keyfiles Management
@@ -146,6 +147,19 @@ You can select a keyfile to enable editing of the protected `Sensor Name` via **
 ![Rename Sensor](./doc/imagesen/rename.png)
 
 
+### Search and Replace
+
+Click the **Search and Replace** button in the toolbar to search for text across editable metadata columns (either all metadata columns or a specific column) and replace matches individually (**Replace**) or all at once (**Replace All**). Remember to click **Save** in the toolbar to persist changes.
+
+
+### Tare Viewer
+
+Select a single sensor (via checkbox or table row) and click the **Tare Viewer** button in the toolbar to visualize its stored tare readings in an interactive `matplotlib` graph.
+
+- **Display Range**: Use the checkable dropdown to show any combination of tare subdirectories, or click **All Data** to toggle all entries on or off at once.
+- **Navigation & Inspection**: Use `Ctrl` + mouse wheel to zoom horizontally around the cursor, mouse wheel or the horizontal scrollbar to pan, hover over curves to inspect exact location/value readouts, and resize or maximize the dialog window as needed.
+
+
 ### Tool Panel
 
 By default, three tool panels are provided on the right side of the interface.
@@ -153,7 +167,7 @@ You can enable or disable each panel as needed via the toolbar or through **View
 
 - Information Panel: Display detailed metadata related to the selected table cell, extracted from the associated keyfile’s JSON file.
 When you click on a cell in the table, this panel will automatically show the corresponding keyfile information.
-- Content Filter Panel:  Allow filtering table content based on different column headers, with wildcard support.
+- Content Filter Panel:  Allow filtering table content based on different column headers, with wildcard support and an **On/Off** toggle for the `Last Edit Date` date range filter.
 - Full-Text Search Panel: Enable full-text search in a selected keyfile or across all keyfiles if none is selected.
 
 
@@ -185,14 +199,17 @@ The keyfile table contains following columns by default:
 | DFOS Type      | str       | Type of the cable itself (coating material, diameter, etc) |
 | Installation   | str       | How the DFOS is installed at/in the specimen               |
 | Notes          | str       | Verbose description of the sensor and its use              |
-| Last Edit Date | str       | Date of the most recent modification to the sensor file    |
-| Sensor Length  | str       | Physical length of the sensor                              |
-| ...            | ...       | Optionally more data (to be continued)                     |
+| Last Edit Date     | str       | Date of the most recent modification to the sensor file    |
+| Sensor Length (m)  | float     | Physical length of the sensor in meters (read-only)        |
+| IoR                | float     | Index of refraction of the fiber (read-only)               |
+| Calibration Factor | float     | Linear calibration factor of the sensor (read-only)        |
+| ...                | ...       | Optionally more data (to be continued)                     |
 
 
 ## Software stack
 - Backend/Logic: Python3
 - Frontend: Qt6/PySide6
+- Plotting: Matplotlib
 
 ## Authors
 Bertram Richter and Xiaoli Song

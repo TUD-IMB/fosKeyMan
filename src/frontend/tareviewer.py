@@ -190,6 +190,9 @@ class TareViewerDialog(QDialog):
         self.canvas.draw()
 
     def eventFilter(self, obj, event):
+        r"""
+        Intercept combobox events to toggle multi-select items without closing the popup.
+        """
         t = event.type()
         if obj is self.ui.comboBox.view().viewport() and t == QEvent.Type.MouseButtonRelease:
             index = self.ui.comboBox.view().indexAt(event.position().toPoint())
@@ -204,6 +207,9 @@ class TareViewerDialog(QDialog):
         return super().eventFilter(obj, event)
 
     def _toggle_range_item(self, row):
+        r"""
+        Toggle a tare directory item or toggle all items when row 0 ('All Data') is clicked.
+        """
         model = self.ui.comboBox.model()
         if row == 0:
             state = Qt.CheckState.Unchecked if model.item(0).checkState() == Qt.CheckState.Checked else Qt.CheckState.Checked
@@ -315,6 +321,9 @@ class TareViewerDialog(QDialog):
         self.canvas.draw_idle()
 
     def _sync_scrollbar(self):
+        r"""
+        Synchronize the horizontal scrollbar range and position with current zoom and pan state.
+        """
         scale = 1000
         page_step = max(1, round(scale * self.zoom_fraction))
         maximum = max(0, scale - page_step)

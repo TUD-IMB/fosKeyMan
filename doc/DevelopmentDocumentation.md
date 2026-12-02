@@ -1,4 +1,4 @@
-﻿# Development Documentation
+# Development Documentation
 
 The development documentation outlines the design and implementation process of the system, breaking down its structure into three main parts:
 **UI Development**, **Core Functional Classes**, and **Internationalization**.
@@ -57,8 +57,7 @@ The core functional code has two main parts: backend and  frontend. Below is an 
 **`keyhandler.py`**: Handles keyfile-related operations on disk, such as toggling activation 
  and performing soft deletion by moving files between directories.
 
-**`foldercontent.py`**: Reads the content within keyfiles on disk, specifically the `userProperties.json` and `gageSegment.json` files,
-and handles operations on the `metadata.json` file.
+**`foldercontent.py`**: Reads the content within keyfiles on disk, including `userProperties.json`, `gageSegment.json`, `.od6ref` (e.g., IoR and calibration factor), and `tares/` readings, and handles operations on the `metadata.json` file.
 
 
 ## Frontend
@@ -82,6 +81,10 @@ This class performs UI-level changes only and does not modify the database.
 **`renamesensor.py`**: Rename the sensor name in the `userProperties.json` file.  
 
 **`trashmanager.py`**: Manage the deletion and restoration of keyfiles.
+
+**`searchandreplacedialog.py`**: Provide find-and-replace functionality across editable metadata columns in the keyfile table.
+
+**`tareviewer.py`**: Display interactive `matplotlib` plots of a sensor's tare readings with multi-select directory filtering, zooming, panning, and hover readouts.
 
 
 # Internationalization (i18n)
