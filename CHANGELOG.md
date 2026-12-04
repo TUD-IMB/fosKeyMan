@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+
+## [v2.1.0 ] – 2025-12-04
+
 ### Added
 - Tare Viewer module (`TareViewerDialog`) to display stored sensor tare readings using `matplotlib`:
   - Checkable **Display Range** dropdown supporting arbitrary multi-selection of tare subdirectories and **All Data** select-all / deselect-all toggling.
@@ -71,7 +74,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Database creation from the connection settings dialog and dynamic window resizing.
 - Automated Doxygen documentation workflow.
 
-[Unreleased]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/compare/v2.0.0...master
+[Unreleased]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/compare/v2.1.0...master
+[v2.1.0]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/compare/v2.1.0...v2.0.0
 [v2.0.0]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/compare/v1.1.0...v2.0.0
 [v1.1.0]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/compare/v1.0.0...v1.1.0
 [v1.0.0]: https://gitlab.hrz.tu-chemnitz.de/tud-imb-fos/foskeyman/-/tags/v1.0.0
