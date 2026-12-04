@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 
-## [v2.1.0 ] – 2025-12-04
+## [v2.1.0] – 2025-12-04
 
 ### Added
 - Tare Viewer module (`TareViewerDialog`) to display stored sensor tare readings using `matplotlib`:
